@@ -2,6 +2,15 @@
 
 import React, { useEffect, useRef } from "react";
 import { Flame, Bot, User, Sparkles, HelpCircle, Package, ShieldCheck, Armchair } from "lucide-react";
+import ReactMarkdown, { type Components } from "react-markdown";
+
+const markdownComponents: Components = {
+  h3: ({ children }) => <h3 className="text-base font-semibold text-slate-900 mb-2">{children}</h3>,
+  p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+  ul: ({ children }) => <ul className="list-disc pl-5 mb-2 space-y-1 last:mb-0">{children}</ul>,
+  ol: ({ children }) => <ol className="list-decimal pl-5 mb-2 space-y-1 last:mb-0">{children}</ol>,
+  strong: ({ children }) => <strong className="font-semibold text-slate-900">{children}</strong>,
+};
 
 export interface MessageItem {
   id: string;
@@ -88,7 +97,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           </div>
 
           <h2 className="text-2xl font-bold text-slate-900 tracking-tight mb-2">
-            Tere tulemast! I am Saunamees.
+            Welcome! I am Saunamees.
           </h2>
           <p className="text-sm text-slate-600 max-w-md mb-8 leading-relaxed">
             Your personal expert for building, outfitting, and enjoying saunas safely. Ask me anything about equipment, stove sizing, or tracking your order!
@@ -131,13 +140,17 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
               <div className={`flex flex-col max-w-[85%] sm:max-w-[75%] ${isUser ? "items-end" : "items-start"}`}>
                 <div
-                  className={`rounded-2xl px-4 py-3 text-sm shadow-xs whitespace-pre-wrap leading-relaxed ${
+                  className={`rounded-2xl px-4 py-3 text-sm shadow-xs leading-relaxed ${isUser ? "whitespace-pre-wrap" : ""} ${
                     isUser
                       ? "bg-sauna-700 text-white rounded-br-none"
                       : "bg-slate-100 text-slate-800 border border-slate-200/80 rounded-bl-none"
                   }`}
                 >
-                  {msg.content}
+                  {isUser ? (
+                    msg.content
+                  ) : (
+                    <ReactMarkdown components={markdownComponents}>{msg.content}</ReactMarkdown>
+                  )}
                 </div>
                 <span className="text-[11px] text-slate-600 font-medium px-1 mt-1">
                   {formatTime(msg.createdAt)}

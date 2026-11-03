@@ -91,7 +91,7 @@ export class MockProvider implements AiProvider {
       lowerText.includes("package")
     ) {
       response =
-        "To check your order status, please provide your 6-character order number (for example, **SA-1002**).";
+        "To check your order status, please provide your order number (for example, **SA-1002**).";
       return response;
     }
 
