@@ -66,11 +66,11 @@ export class MockProvider implements AiProvider {
             : "";
 
           response = `Here is the status for order **${order.orderNumber}**:\n\n` +
-            `**Customer:** ${order.customerName}\n` +
-            `**Status:** ${order.status}\n` +
-            `**Total:** ${formatEur(order.totalCents)}\n` +
-            (order.trackingNumber ? `**Tracking Number:** ${order.trackingNumber}\n` : "") +
-            (order.eta ? `**Estimated Delivery / Info:** ${order.eta}\n` : "") +
+            `- **Customer:** ${order.customerName}\n` +
+            `- **Status:** ${order.status}\n` +
+            `- **Total:** ${formatEur(order.totalCents)}\n` +
+            (order.trackingNumber ? `- **Tracking Number:** ${order.trackingNumber}\n` : "") +
+            (order.eta ? `- **Estimated Delivery / Info:** ${order.eta}\n` : "") +
             `\n**Items:**\n${itemsList}`;
         } else {
           response = `I searched for order **${orderNum}**, but could not find it in our system. Please double-check the order number (e.g., SA-1002) and try again.`;
