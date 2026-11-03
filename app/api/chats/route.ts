@@ -2,19 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getDeviceIdFromCookies, getDeviceIdFromRequest } from "@/lib/device";
 
-export async function GET(req: NextRequest) {
+// Chats are shared: every device sees every chat, so history follows the user across devices.
+export async function GET() {
   try {
-    let deviceId = getDeviceIdFromRequest(req);
-    if (!deviceId) {
-      deviceId = await getDeviceIdFromCookies();
-    }
-
-    if (!deviceId) {
-      return NextResponse.json({ chats: [] });
-    }
-
     const chats = await prisma.chatSession.findMany({
-      where: { deviceId },
       orderBy: { updatedAt: "desc" },
       include: {
         systemPrompt: true,
@@ -42,12 +33,8 @@ export async function POST(req: NextRequest) {
       deviceId = await getDeviceIdFromCookies();
     }
 
-    if (!deviceId) {
-      return NextResponse.json(
-        { error: "Device ID missing" },
-        { status: 400 }
-      );
-    }
+    // deviceId only records which browser created the chat; it no longer restricts access.
+    deviceId = deviceId || "unknown";
 
     const body = await req.json().catch(() => ({}));
     const { systemPromptId, model, temperature, topP } = body;

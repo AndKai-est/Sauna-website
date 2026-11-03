@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getDeviceIdFromCookies, getDeviceIdFromRequest } from "@/lib/device";
 import { sendMessage } from "@/lib/ai";
 
 export async function POST(
@@ -9,17 +8,12 @@ export async function POST(
 ) {
   try {
     const { id } = await params;
-    let deviceId = getDeviceIdFromRequest(req);
-    if (!deviceId) {
-      deviceId = await getDeviceIdFromCookies();
-    }
-
     const chat = await prisma.chatSession.findUnique({
       where: { id },
       include: { systemPrompt: true },
     });
 
-    if (!chat || chat.deviceId !== deviceId) {
+    if (!chat) {
       return NextResponse.json(
         { error: "Chat session not found" },
         { status: 404 }
@@ -101,16 +95,11 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    let deviceId = getDeviceIdFromRequest(req);
-    if (!deviceId) {
-      deviceId = await getDeviceIdFromCookies();
-    }
-
     const chat = await prisma.chatSession.findUnique({
       where: { id },
     });
 
-    if (!chat || chat.deviceId !== deviceId) {
+    if (!chat) {
       return NextResponse.json(
         { error: "Chat session not found" },
         { status: 404 }

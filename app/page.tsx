@@ -71,6 +71,27 @@ export default function Home() {
     fetchChats();
   }, []);
 
+  // Chats are shared across devices: refresh the sidebar list whenever this tab comes back into view
+  useEffect(() => {
+    const refreshList = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/chats");
+        if (!res.ok) return;
+        const data = await res.json();
+        setChats(data.chats || []);
+      } catch {
+        // Ignore: the next refresh or an explicit action will surface connection errors
+      }
+    };
+    document.addEventListener("visibilitychange", refreshList);
+    window.addEventListener("focus", refreshList);
+    return () => {
+      document.removeEventListener("visibilitychange", refreshList);
+      window.removeEventListener("focus", refreshList);
+    };
+  }, []);
+
   // 2. Select & Load a Chat Session
   const selectChatSession = async (id: string) => {
     try {

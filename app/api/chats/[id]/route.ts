@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getDeviceIdFromCookies, getDeviceIdFromRequest } from "@/lib/device";
 
 export async function GET(
   req: NextRequest,
@@ -8,11 +7,6 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    let deviceId = getDeviceIdFromRequest(req);
-    if (!deviceId) {
-      deviceId = await getDeviceIdFromCookies();
-    }
-
     const chat = await prisma.chatSession.findUnique({
       where: { id },
       include: {
@@ -23,7 +17,7 @@ export async function GET(
       },
     });
 
-    if (!chat || chat.deviceId !== deviceId) {
+    if (!chat) {
       return NextResponse.json(
         { error: "Chat session not found" },
         { status: 404 }
@@ -46,16 +40,11 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params;
-    let deviceId = getDeviceIdFromRequest(req);
-    if (!deviceId) {
-      deviceId = await getDeviceIdFromCookies();
-    }
-
     const existingChat = await prisma.chatSession.findUnique({
       where: { id },
     });
 
-    if (!existingChat || existingChat.deviceId !== deviceId) {
+    if (!existingChat) {
       return NextResponse.json(
         { error: "Chat session not found" },
         { status: 404 }
@@ -100,16 +89,11 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    let deviceId = getDeviceIdFromRequest(req);
-    if (!deviceId) {
-      deviceId = await getDeviceIdFromCookies();
-    }
-
     const existingChat = await prisma.chatSession.findUnique({
       where: { id },
     });
 
-    if (!existingChat || existingChat.deviceId !== deviceId) {
+    if (!existingChat) {
       return NextResponse.json(
         { error: "Chat session not found" },
         { status: 404 }

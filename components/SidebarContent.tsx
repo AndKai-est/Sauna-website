@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Trash2, Flame, MessageSquare, Smartphone } from "lucide-react";
+import { Plus, Trash2, Flame, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SyncDialog } from "./SyncDialog";
 import {
   Dialog,
   DialogContent,
@@ -44,7 +43,6 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
 }) => {
   const [deletingChatId, setDeletingChatId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [syncOpen, setSyncOpen] = useState(false);
 
   const confirmDelete = async () => {
     if (!deletingChatId) return;
@@ -151,15 +149,7 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
       </div>
 
       {/* Sticky Footer: New Chat */}
-      <div className="border-t border-slate-800 p-4 space-y-2">
-        <Button
-          variant="ghost"
-          onClick={() => setSyncOpen(true)}
-          className="w-full text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-center gap-2"
-        >
-          <Smartphone className="h-4 w-4" />
-          <span>Sync devices</span>
-        </Button>
+      <div className="border-t border-slate-800 p-4">
         <Button
           onClick={() => {
             onNewChat();
@@ -171,8 +161,6 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
           <span>New Chat</span>
         </Button>
       </div>
-
-      <SyncDialog open={syncOpen} onOpenChange={setSyncOpen} />
 
       {/* Delete Confirmation Dialog */}
       <Dialog
