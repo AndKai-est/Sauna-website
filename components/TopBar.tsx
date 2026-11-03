@@ -42,9 +42,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur shadow-xs">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white/95 px-2 sm:px-4 backdrop-blur shadow-xs">
       {/* Left: Mobile Hamburger & Active Prompt Badge */}
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         <div className="md:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -77,7 +77,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Right Controls: LLM Model, Manage Prompts, Advanced Settings */}
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
         {/* Model Selector Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -87,7 +87,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               className="gap-1.5 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-medium"
             >
               <Bot className="h-4 w-4 text-sauna-700" />
-              <span>{currentModel || "ChatGPT"}</span>
+              <span className="truncate max-w-[72px] sm:max-w-none">{currentModel || "ChatGPT"}</span>
               <ChevronDown className="h-3.5 w-3.5 opacity-60" />
             </Button>
           </DropdownMenuTrigger>

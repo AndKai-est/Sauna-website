@@ -1,5 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: "Sauna! – Saunamees AI Expert",
@@ -13,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-slate-50 text-slate-900 h-screen w-screen overflow-hidden">
+      <body className="antialiased bg-slate-50 text-slate-900 h-dvh w-full overflow-hidden">
         {children}
       </body>
     </html>

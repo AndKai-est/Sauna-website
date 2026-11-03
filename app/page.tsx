@@ -275,7 +275,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-50">
+    <div className="flex h-dvh w-full overflow-hidden bg-slate-50">
       {/* Fixed Desktop Left Sidebar (~260px) */}
       <aside className="hidden md:block w-[260px] h-full shrink-0 border-r border-slate-800">
         <SidebarContent

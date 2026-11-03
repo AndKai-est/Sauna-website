@@ -21,6 +21,12 @@ model ChatSession {
   systemPrompt   SystemPrompt? @relation(fields: [systemPromptId], references: [id], onDelete: SetNull)
 }
 
+model SyncCode {
+  code      String   @id
+  deviceId  String
+  expiresAt DateTime
+}
+
 model Message {
   id        String      @id @default(uuid())
   sessionId String

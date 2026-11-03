@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Trash2, Flame, MessageSquare } from "lucide-react";
+import { Plus, Trash2, Flame, MessageSquare, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SyncDialog } from "./SyncDialog";
 import {
   Dialog,
   DialogContent,
@@ -43,6 +44,7 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
 }) => {
   const [deletingChatId, setDeletingChatId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [syncOpen, setSyncOpen] = useState(false);
 
   const confirmDelete = async () => {
     if (!deletingChatId) return;
@@ -137,7 +139,7 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
                     e.stopPropagation();
                     setDeletingChatId(chat.id);
                   }}
-                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-red-500/20 hover:text-red-400 text-slate-400 transition-opacity"
+                  className="md:opacity-0 md:group-hover:opacity-100 p-2 md:p-1 rounded hover:bg-red-500/20 hover:text-red-400 text-slate-400 transition-opacity"
                   title="Delete chat"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -149,7 +151,15 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
       </div>
 
       {/* Sticky Footer: New Chat */}
-      <div className="border-t border-slate-800 p-4">
+      <div className="border-t border-slate-800 p-4 space-y-2">
+        <Button
+          variant="ghost"
+          onClick={() => setSyncOpen(true)}
+          className="w-full text-slate-300 hover:bg-slate-800 hover:text-white flex items-center justify-center gap-2"
+        >
+          <Smartphone className="h-4 w-4" />
+          <span>Sync devices</span>
+        </Button>
         <Button
           onClick={() => {
             onNewChat();
@@ -161,6 +171,8 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({
           <span>New Chat</span>
         </Button>
       </div>
+
+      <SyncDialog open={syncOpen} onOpenChange={setSyncOpen} />
 
       {/* Delete Confirmation Dialog */}
       <Dialog
