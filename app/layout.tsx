@@ -18,8 +18,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-slate-50 text-slate-900 h-dvh w-full overflow-hidden">
-        {children}
+      <body className="antialiased bg-slate-50 text-slate-900 h-dvh w-full overflow-hidden flex flex-col">
+        <div className="flex-1 min-h-0">{children}</div>
+        <footer className="shrink-0 border-t border-slate-200 bg-white px-4 py-2 text-center text-xs text-slate-600">
+          © 2026 Sauna!. Built with Claude Code
+        </footer>
       </body>
     </html>
   );
