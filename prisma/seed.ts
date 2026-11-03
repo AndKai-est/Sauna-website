@@ -170,6 +170,42 @@ async function main() {
       priceCents: 24900, // 249.00 EUR
       inStock: true,
     },
+    {
+      sku: "WEL-TWL-01",
+      name: "Organic Linen Sauna Towel (100x150 cm)",
+      category: "towels",
+      description:
+        "Quick-drying, heat-tolerant linen towel for sitting or wrapping. Machine washable at 60°C.",
+      priceCents: 3900, // 39.00 EUR
+      inStock: true,
+    },
+    {
+      sku: "WEL-SCN-01",
+      name: "Birch & Pine Sauna Scent Concentrate (250 ml)",
+      category: "scents",
+      description:
+        "Natural essential-oil scent for the sauna water bucket. Fresh Nordic forest aroma.",
+      priceCents: 1490, // 14.90 EUR
+      inStock: true,
+    },
+    {
+      sku: "WEL-SCN-02",
+      name: "Eucalyptus & Mint Sauna Scent Set (3 x 50 ml)",
+      category: "scents",
+      description:
+        "Three essential-oil aromas for steam: eucalyptus, mint and lavender. Dilute in water before use.",
+      priceCents: 2290, // 22.90 EUR
+      inStock: true,
+    },
+    {
+      sku: "WEL-HAT-01",
+      name: "Wool Felt Sauna Hat",
+      category: "textiles",
+      description:
+        "Protects head and hair from heat in the upper bench zone. One size, natural wool felt.",
+      priceCents: 1990, // 19.90 EUR
+      inStock: true,
+    },
   ];
 
   for (const product of products) {

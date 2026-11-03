@@ -31,6 +31,58 @@ function formatEur(cents: number): string {
   return `€${(cents / 100).toFixed(2)}`;
 }
 
+type ProductRow = {
+  name: string;
+  description: string;
+  priceCents: number;
+  inStock: boolean;
+};
+
+const STOP_WORDS = new Set([
+  "find", "show", "give", "need", "want", "have", "some", "with", "that", "this",
+  "what", "which", "your", "about", "please", "looking", "sauna", "saunas", "best", "good",
+]);
+
+// Matches products whose name, description or category contains any meaningful word of the message.
+async function findProductsByWords(lowerText: string): Promise<ProductRow[]> {
+  const words = Array.from(
+    new Set(
+      lowerText
+        .split(/[^a-zäöüõ0-9]+/)
+        .map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w))
+        .filter((w) => w.length >= 4 && !STOP_WORDS.has(w))
+    )
+  );
+  if (words.length === 0) return [];
+  try {
+    return await prisma.product.findMany({
+      where: {
+        OR: words.flatMap((w) => [
+          { name: { contains: w, mode: "insensitive" as const } },
+          { description: { contains: w, mode: "insensitive" as const } },
+          { category: { contains: w, mode: "insensitive" as const } },
+        ]),
+      },
+      take: 3,
+    });
+  } catch (err) {
+    console.error("Error searching products:", err);
+    return [];
+  }
+}
+
+function formatProducts(products: ProductRow[]): string {
+  return (
+    "Here are top recommended products from our store:\n\n" +
+    products
+      .map(
+        (p) =>
+          `- **${p.name}** (${formatEur(p.priceCents)})\n  *${p.description}*\n  Status: ${p.inStock ? "✅ In Stock" : "⚠️ Out of Stock"}`
+      )
+      .join("\n\n")
+  );
+}
+
 export class MockProvider implements AiProvider {
   async sendMessage(
     text: string,
@@ -48,6 +100,7 @@ export class MockProvider implements AiProvider {
 
     let response = "";
     let requiresSafetyDisclaimer = false;
+    let productMatches: ProductRow[] = [];
 
     // 1. Check for specific order number pattern (e.g. SA-1001 to SA-9999)
     const orderMatch = text.match(/SA-\d{4}/i);
@@ -170,13 +223,7 @@ export class MockProvider implements AiProvider {
         });
 
         if (products.length > 0) {
-          response = "Here are top recommended products from our store:\n\n" +
-            products
-              .map(
-                (p) =>
-                  `- **${p.name}** (${formatEur(p.priceCents)})\n  *${p.description}*\n  Status: ${p.inStock ? "✅ In Stock" : "⚠️ Out of Stock"}`
-              )
-              .join("\n\n");
+          response = formatProducts(products);
         } else {
           response = "We offer a full range of sauna stoves, Thermo-Aspen benches, glass doors, LED lighting, and accessories. What specific sauna items are you looking for?";
         }
@@ -184,8 +231,11 @@ export class MockProvider implements AiProvider {
         console.error("Error fetching products:", err);
         response = "We offer premium electric and wood stoves, Thermo-Aspen benches, tempered glass doors, LED lighting kits, and accessories.";
       }
+    } else if ((productMatches = await findProductsByWords(lowerText)).length > 0) {
+      // 4. Free-text product search (e.g. "scent", "towel")
+      response = formatProducts(productMatches);
     } else {
-      // 4. Default Fallback response
+      // 5. Default Fallback response
       response =
         "Hello! I am **Saunamees**, your expert assistant for all things sauna.\n\n" +
         "Here are a few popular topics I can assist you with:\n" +
